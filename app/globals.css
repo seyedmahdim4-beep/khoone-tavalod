@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #fffafb;
+  --foreground: #292329;
+  --primary: #e879a5;
+  --primary-dark: #d95789;
+  --primary-light: #fce7ef;
+  --surface: #ffffff;
+  --muted: #8c8288;
+  --border: #f2e5eb;
+  --success: #16a36a;
+  --danger: #dc4545;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Vazirmatn Variable", sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+/* بنر خوش‌آمدگویی */
+.welcome-banner {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 7px 8px;
+  background: linear-gradient(120deg, #fff0f6, #ffe0ed, #fff5f8);
+  border-bottom: 1px solid #fbcfe0;
+  box-shadow: 0 3px 12px rgba(190, 24, 93, 0.06);
+}
+
+.welcome-track {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.welcome-text {
+  position: relative;
+  display: block;
+  flex-shrink: 1;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #be185d;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.6;
+  white-space: nowrap;
+  animation: welcomeMove 5s ease-in-out infinite alternate;
+}
+
+@keyframes welcomeMove {
+  from {
+    left: -450px;
+  }
+
+  to {
+    left: 450px;
+  }
+}
+
+/* موبایل */
+@media (max-width: 640px) {
+  .welcome-banner {
+    padding: 5px 6px;
+  }
+
+  .welcome-text {
+    font-size: 17px;
+    animation-duration: 2s;
+  }
+
+  @keyframes welcomeMove {
+    from {
+      left: -120px;
+    }
+
+    to {
+      left: 120px;
+    }
+  }
+}
+
+/* کاهش حرکت */
+@media (prefers-reduced-motion: reduce) {
+  .welcome-text {
+    animation: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #invoice-paper,
+  #invoice-paper * {
+    visibility: visible !important;
+  }
+
+  #invoice-paper {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  input,
+  textarea {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #222 !important;
+  }
+
+  .invoice-table tr {
+    break-inside: avoid;
+  }
+}
+
+.home-slider {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-slider img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* تبلت */
+@media (max-width: 768px) {
+  .home-slider {
+    height: 280px;
+  }
+}
+
+/* موبایل */
+@media (max-width: 480px) {
+  .home-slider {
+    height: 200px;
+  }
 }
