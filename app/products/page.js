@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -26,7 +25,7 @@ function getDiscountedPrice(product) {
   return Math.round(price * (100 - getDiscountPercent(product)) / 100);
 }
 
-export default function ProductsPage() {
+function ProductsPageContent() {
   const searchParams = useSearchParams();
   const initialCategory = searchParams.get("category") || "همه محصولات";
 
@@ -189,7 +188,6 @@ export default function ProductsPage() {
   return (
     <main dir="rtl" className="min-h-screen bg-[#FFFAFC] text-[#35242B]">
       <div className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 lg:px-8">
-
         <div className="mb-7 flex flex-col gap-4 border-b border-[#F0E1E7] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-2 text-xs font-medium text-[#C97891]">
@@ -475,5 +473,35 @@ export default function ProductsPage() {
         )}
       </div>
     </main>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense
+      fallback={
+        <main dir="rtl" className="min-h-screen bg-[#FFFAFC] px-4 py-8">
+          <div className="mx-auto max-w-[1320px] animate-pulse">
+            <div className="mb-6 h-8 w-40 rounded bg-[#F9EEF2]" />
+            <div className="mb-8 h-12 w-full rounded-xl bg-[#F9EEF2]" />
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+              {Array.from({ length: 8 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="overflow-hidden rounded-2xl bg-white"
+                >
+                  <div className="aspect-[4/4.2] bg-[#F9EEF2]" />
+                  <div className="p-4">
+                    <div className="h-3 w-3/4 rounded bg-[#F9EEF2]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </main>
+      }
+    >
+      <ProductsPageContent />
+    </Suspense>
   );
 }
